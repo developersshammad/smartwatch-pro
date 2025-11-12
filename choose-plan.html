@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Plan - SmartWatch Pro</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .plan-selector {
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .plan-selector.selected {
+            border-color: #667eea;
+            background-color: #f8f9ff;
+        }
+        .customization-section {
+            display: none;
+        }
+        .customization-section.active {
+            display: block;
+        }
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .color-option.selected {
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+        .order-summary {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            position: sticky;
+            top: 20px;
+        }
+        .addon-item {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        .addon-item.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">SmartWatch Pro</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 data-aos="fade-up">Choose Your SmartWatch Pro</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Customize your perfect smartwatch and complete your order.</p>
+        </div>
+    </section>
+
+    <!-- Plan Selection -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2 class="section-title" data-aos="fade-up">Select Your Plan</h2>
+
+                    <!-- Plan Options -->
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card plan-selector text-center h-100" data-plan="basic" data-aos="fade-up" data-aos-delay="100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Basic</h5>
+                                    <h3 class="card-text text-primary">$199</h3>
+                                    <p class="text-muted">Perfect for getting started</p>
+                                    <div class="form-check">
+                                        <input class="form-check-input plan-radio" type="radio" name="plan" id="basic" value="basic">
+                                        <label class="form-check-label" for="basic">
+                                            Select Basic Plan
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card plan-selector text-center h-100" data-plan="pro" data-aos="fade-up" data-aos-delay="200">
+                                <div class="card-body">
+                                    <div class="popular-badge">Most Popular</div>
+                                    <h5 class="card-title">Pro</h5>
+                                    <h3 class="card-text text-primary">$299</h3>
+                                    <p class="text-muted">Best value for fitness enthusiasts</p>
+                                    <div class="form-check">
+                                        <input class="form-check-input plan-radio" type="radio" name="plan" id="pro" value="pro" checked>
+                                        <label class="form-check-label" for="pro">
+                                            Select Pro Plan
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card plan-selector text-center h-100" data-plan="premium" data-aos="fade-up" data-aos-delay="300">
+                                <div class="card-body">
+                                    <h5 class="card-title">Premium</h5>
+                                    <h3 class="card-text text-primary">$399</h3>
+                                    <p class="text-muted">Ultimate smartwatch experience</p>
+                                    <div class="form-check">
+                                        <input class="form-check-input plan-radio" type="radio" name="plan" id="premium" value="premium">
+                                        <label class="form-check-label" for="premium">
+                                            Select Premium Plan
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customization Section -->
+                    <div id="customization" class="customization-section active mt-5">
+                        <h3 class="mb-4" data-aos="fade-up">Customize Your SmartWatch</h3>
+
+                        <!-- Color Selection -->
+                        <div class="mb-4" data-aos="fade-up" data-aos-delay="100">
+                            <h5>Choose Color</h5>
+                            <div class="d-flex gap-3">
+                                <div class="color-option bg-dark selected" data-color="black" title="Midnight Black"></div>
+                                <div class="color-option bg-primary" data-color="blue" title="Ocean Blue"></div>
+                                <div class="color-option bg-danger" data-color="red" title="Crimson Red"></div>
+                                <div class="color-option bg-success" data-color="green" title="Forest Green"></div>
+                                <div class="color-option bg-warning" data-color="gold" title="Rose Gold"></div>
+                            </div>
+                        </div>
+
+                        <!-- Size Selection -->
+                        <div class="mb-4" data-aos="fade-up" data-aos-delay="200">
+                            <h5>Size</h5>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="size" id="size42" value="42mm" checked>
+                                <label class="form-check-label" for="size42">
+                                    42mm
+                                </label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="size" id="size46" value="46mm">
+                                <label class="form-check-label" for="size46">
+                                    46mm (+$20)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Add-ons -->
+                        <div class="mb-4" data-aos="fade-up" data-aos-delay="300">
+                            <h5>Add-ons</h5>
+                            <div class="addon-item" data-addon="charger" data-price="29">
+                                <div class="form-check d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <input class="form-check-input addon-checkbox" type="checkbox" id="charger">
+                                        <label class="form-check-label" for="charger">
+                                            <strong>Wireless Charger</strong><br>
+                                            <small class="text-muted">Fast wireless charging stand</small>
+                                        </label>
+                                    </div>
+                                    <span class="text-primary fw-bold">+$29</span>
+                                </div>
+                            </div>
+                            <div class="addon-item" data-addon="strap" data-price="49">
+                                <div class="form-check d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <input class="form-check-input addon-checkbox" type="checkbox" id="strap">
+                                        <label class="form-check-label" for="strap">
+                                            <strong>Premium Leather Strap</strong><br>
+                                            <small class="text-muted">Genuine leather with quick-release clasp</small>
+                                        </label>
+                                    </div>
+                                    <span class="text-primary fw-bold">+$49</span>
+                                </div>
+                            </div>
+                            <div class="addon-item" data-addon="screen" data-price="39">
+                                <div class="form-check d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <input class="form-check-input addon-checkbox" type="checkbox" id="screen">
+                                        <label class="form-check-label" for="screen">
+                                            <strong>Screen Protector</strong><br>
+                                            <small class="text-muted">Tempered glass screen protection</small>
+                                        </label>
+                                    </div>
+                                    <span class="text-primary fw-bold">+$39</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Billing Information -->
+                    <div class="mt-5" data-aos="fade-up">
+                        <h3 class="mb-4">Billing Information</h3>
+                        <form id="orderForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Shipping Address</label>
+                                <textarea class="form-control" id="address" rows="3" required></textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="city" class="form-label">City</label>
+                                    <input type="text" class="form-control" id="city" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="state" class="form-label">State</label>
+                                    <input type="text" class="form-control" id="state" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="zip" class="form-label">ZIP Code</label>
+                                    <input type="text" class="form-control" id="zip" required>
+                                </div>
+                            </div>
+
+                            <!-- Payment Method -->
+                            <div class="mb-4">
+                                <h5>Payment Method</h5>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="payment" id="card" checked>
+                                    <label class="form-check-label" for="card">
+                                        <i class="fas fa-credit-card me-2"></i>Credit/Debit Card
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="payment" id="paypal">
+                                    <label class="form-check-label" for="paypal">
+                                        <i class="fab fa-paypal me-2"></i>PayPal
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the <a href="#" class="text-primary">Terms of Service</a> and <a href="#" class="text-primary">Privacy Policy</a>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg">Complete Order</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="order-summary" data-aos="fade-up" data-aos-delay="400">
+                        <h4 class="mb-3">Order Summary</h4>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>SmartWatch Pro - Pro</span>
+                            <span>$299</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Size: 42mm</span>
+                            <span>$0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Color: Midnight Black</span>
+                            <span>$0</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Subtotal</strong>
+                            <strong>$299</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Shipping</span>
+                            <span>$0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tax</span>
+                            <span>$23.92</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong class="h5">Total</strong>
+                            <strong class="h5 text-primary">$322.92</strong>
+                        </div>
+                        <div class="text-muted small">
+                            <i class="fas fa-shield-alt me-1"></i>Secure checkout with SSL encryption
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">SmartWatch Pro</h5>
+                    <p class="mb-3">Experience the future of wearable technology with our premium smartwatch designed for fitness enthusiasts and tech lovers alike.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="features.html" class="text-white text-decoration-none">Features</a></li>
+                        <li class="mb-2"><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li>
+                        <li class="mb-2"><a href="testimonials.html" class="text-white text-decoration-none">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h6 class="mb-3">Shop</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="pricing.html" class="text-white text-decoration-none">Pricing</a></li>
+                        <li class="mb-2"><a href="choose-plan.html" class="text-white text-decoration-none">Choose Plan</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="mb-3">Stay Connected</h6>
+                    <p class="mb-3">Subscribe to our newsletter for the latest updates and exclusive offers.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                    <div class="mt-3">
+                        <small class="text-muted">By subscribing, you agree to our Privacy Policy and Terms of Service.</small>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 SmartWatch Pro. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-white text-decoration-none me-3">Terms of Service</a>
+                    <a href="#" class="text-white text-decoration-none">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init();
+
+        // Plan selection
+        $('.plan-selector').click(function() {
+            $('.plan-selector').removeClass('selected');
+            $(this).addClass('selected');
+            $(this).find('.plan-radio').prop('checked', true);
+            updateOrderSummary();
+        });
+
+        // Color selection
+        $('.color-option').click(function() {
+            $('.color-option').removeClass('selected');
+            $(this).addClass('selected');
+            updateOrderSummary();
+        });
+
+        // Size selection
+        $('input[name="size"]').change(function() {
+            updateOrderSummary();
+        });
+
+        // Add-on selection
+        $('.addon-checkbox').change(function() {
+            $(this).closest('.addon-item').toggleClass('selected');
+            updateOrderSummary();
+        });
+
+        function updateOrderSummary() {
+            const selectedPlan = $('input[name="plan"]:checked').val();
+            const selectedSize = $('input[name="size"]:checked').val();
+            const selectedColor = $('.color-option.selected').data('color');
+
+            let basePrice = 199; // Basic
+            if (selectedPlan === 'pro') basePrice = 299;
+            if (selectedPlan === 'premium') basePrice = 399;
+
+            let sizePrice = selectedSize === '46mm' ? 20 : 0;
+
+            let addonPrice = 0;
+            $('.addon-checkbox:checked').each(function() {
+                addonPrice += parseInt($(this).closest('.addon-item').data('price'));
+            });
+
+            const subtotal = basePrice + sizePrice + addonPrice;
+            const tax = subtotal * 0.08; // 8% tax
+            const total = subtotal + tax;
+
+            $('.order-summary .d-flex').first().find('span').first().text(`SmartWatch Pro - ${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)}`);
+            $('.order-summary .d-flex').first().next().find('span').last().text(`$${basePrice}`);
+
+            $('.order-summary .d-flex').eq(1).find('span').first().text(`Size: ${selectedSize}`);
+            $('.order-summary .d-flex').eq(1).find('span').last().text(sizePrice > 0 ? `$${sizePrice}` : '$0');
+
+            $('.order-summary .d-flex').eq(2).find('span').first().text(`Color: ${selectedColor.charAt(0).toUpperCase() + selectedColor.slice(1)}`);
+
+            $('.order-summary .d-flex').eq(4).find('strong').last().text(`$${subtotal}`);
+            $('.order-summary .d-flex').eq(6).find('strong').last().text(`$${total.toFixed(2)}`);
+        }
+
+        // Form submission
+        $('#orderForm').submit(function(e) {
+            e.preventDefault();
+            alert('Thank you for your order! We will process your SmartWatch Pro purchase and send you a confirmation email shortly.');
+            // In a real application, this would submit to a backend
+        });
+
+        // Initialize order summary
+        updateOrderSummary();
+    </script>
+</body>
+</html>

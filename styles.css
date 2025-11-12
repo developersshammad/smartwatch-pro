@@ -1,0 +1,408 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+    color: #333;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+.hero {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    padding: 120px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+    animation: float 20s infinite linear;
+}
+@keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100px); }
+}
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+.btn-hero {
+    background: linear-gradient(45deg, #1976d2, #42a5f5);
+    border: none;
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 25px rgba(25, 118, 210, 0.3);
+}
+.btn-hero:hover {
+    background: linear-gradient(45deg, #1565c0, #1e88e5);
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(25, 118, 210, 0.4);
+}
+.feature-icon {
+    font-size: 3rem;
+    color: #1976d2;
+    margin-bottom: 20px;
+}
+.pricing-card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+.pricing-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+.pricing-card .card-body {
+    padding: 40px;
+}
+.pricing-card.popular {
+    border: 3px solid #667eea;
+    position: relative;
+}
+.pricing-card.popular::before {
+    content: 'Most Popular';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #667eea;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+.contact-form {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 60px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+.carousel-item img {
+    height: 500px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+.testimonial-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin: 20px 0;
+}
+.testimonial-card .customer-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-right: 20px;
+    object-fit: cover;
+    border: 3px solid #1976d2;
+}
+
+.testimonial-card .customer-role {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.team-member .team-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 4px solid #1976d2;
+    transition: transform 0.3s ease;
+}
+
+.team-member:hover .team-photo {
+    transform: scale(1.05);
+}
+
+.team-member .social-links {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.team-member:hover .social-links {
+    opacity: 1;
+}
+.navbar {
+    background: rgba(0,0,0,0.9) !important;
+    backdrop-filter: blur(10px);
+}
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    text-align: center;
+}
+.btn-primary {
+    background: linear-gradient(45deg, #1976d2, #42a5f5);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 30px;
+    transition: all 0.3s ease;
+}
+.btn-primary:hover {
+    background: linear-gradient(45deg, #1565c0, #1e88e5);
+    transform: translateY(-3px);
+}
+html {
+    scroll-behavior: smooth;
+}
+/* Enhanced Gallery Styles */
+.carousel-loader {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.thumbnail-container .thumbnail-btn {
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.thumbnail-container .thumbnail-btn.active {
+    border-color: #007bff;
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.thumbnail-container .thumbnail-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.thumbnail-container .img-thumbnail {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px !important;
+    cursor: pointer;
+}
+
+.carousel-image.loaded {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Stat Cards Animation */
+.stat-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.stat-card.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+/* Enhanced Carousel Controls */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+    opacity: 0.8;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    opacity: 1;
+}
+
+/* Loading Animation for Images */
+.carousel-image {
+    transition: transform 0.3s ease;
+}
+
+/* Responsive Design */
+
+/* Extra Small Devices (phones, 576px and down) */
+@media (max-width: 575.98px) {
+    .hero {
+        padding: 80px 0;
+    }
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .hero p {
+        font-size: 1rem;
+    }
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .btn-hero {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+    .feature-icon {
+        font-size: 2.5rem;
+    }
+    .pricing-card .card-body {
+        padding: 20px;
+    }
+    .contact-form {
+        padding: 30px;
+    }
+    .testimonial-card {
+        padding: 20px;
+    }
+    .team-member .team-photo {
+        width: 120px;
+        height: 120px;
+    }
+    .carousel-item img {
+        height: 300px;
+    }
+    .thumbnail-container .img-thumbnail {
+        width: 50px;
+        height: 37px;
+    }
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    .footer .row > div {
+        margin-bottom: 20px;
+    }
+}
+
+/* Small Devices (tablets, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+    .hero p {
+        font-size: 1.3rem;
+    }
+    .section-title {
+        font-size: 2.2rem;
+    }
+    .carousel-item img {
+        height: 400px;
+    }
+    .thumbnail-container .img-thumbnail {
+        width: 70px;
+        height: 52px;
+    }
+}
+
+/* Medium Devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .hero h1 {
+        font-size: 3.2rem;
+    }
+    .hero p {
+        font-size: 1.4rem;
+    }
+    .section-title {
+        font-size: 2.3rem;
+    }
+    .carousel-item img {
+        height: 450px;
+    }
+    .thumbnail-container .img-thumbnail {
+        width: 75px;
+        height: 56px;
+    }
+}
+
+/* Large Devices (desktops, 992px and up) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+    .hero p {
+        font-size: 1.5rem;
+    }
+    .section-title {
+        font-size: 2.4rem;
+    }
+}
+
+/* Extra Large Devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    .hero h1 {
+        font-size: 4rem;
+    }
+    .hero p {
+        font-size: 1.5rem;
+    }
+    .section-title {
+        font-size: 2.5rem;
+    }
+}
+
+/* General Responsive Utilities */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .col-md-4, .col-md-6, .col-lg-6, .col-lg-4, .col-lg-2 {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
+/* Ensure flexbox responsiveness */
+.d-flex {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .d-flex {
+        flex-direction: column;
+    }
+    .justify-content-center {
+        justify-content: center !important;
+    }
+}
+
+/* Responsive Tables (if any) */
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* Hide elements on small screens if needed */
+@media (max-width: 576px) {
+    .d-none-mobile {
+        display: none !important;
+    }
+}
